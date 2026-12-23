@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 130" width="300" height="130">
+  <g transform="translate(-14, -39) scale(1.6)">
+    <path d="M24,65 H58 M46,50 L62,65 L46,80" fill="none" stroke="#d90429" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="92" y="72" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="44" font-weight="900" letter-spacing="-1" fill="#160e08">Veloce</text>
+  <text x="94" y="99" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700" letter-spacing="3.2" fill="#d90429">MOBILITY</text>
+</svg>

@@ -1,0 +1,97 @@
+@font-face { font-family: 'Anybody'; src: url('../fonts/anybody.woff2') format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url('../fonts/instrument-sans.woff2') format('woff2'); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+
+:root {
+  /* Flavours. Butter is the logo yellow; berry, pink and custard come off the plate. */
+  --butter: #ffc700;
+  --ink: #160e08;
+  --white: #fff;
+  --pink: #ffb9d0;
+  --berry: #c90f38;
+  --custard: #fff1cf;
+
+  --bg: var(--butter);
+  --fg: var(--ink);
+  --soft: color-mix(in srgb, var(--fg) 78%, var(--bg));
+  --rule: color-mix(in srgb, var(--fg) 22%, transparent);
+
+  --font-display: 'Anybody', 'Arial Black', sans-serif;
+  --font-text: 'Instrument Sans', system-ui, sans-serif;
+
+  --gutter: clamp(1.25rem, 3.2vw, 3.25rem);
+  --section: clamp(5.5rem, 12vw, 11rem);
+  --cut: 0;
+  --slant: 14vw;
+  --out: cubic-bezier(.2, .9, .2, 1);
+  --back: cubic-bezier(.3, 1.7, .5, 1);
+}
+
+[data-theme='butter'], [data-bg-now='butter'] { --bg: var(--butter); --fg: var(--ink); }
+[data-theme='pink'], [data-bg-now='pink'] { --bg: var(--pink); --fg: var(--ink); }
+[data-theme='white'], [data-bg-now='white'] { --bg: var(--white); --fg: var(--ink); }
+[data-theme='ink'], [data-bg-now='ink'] { --bg: var(--ink); --fg: var(--white); }
+[data-theme='berry'] { --bg: var(--berry); --fg: var(--white); }
+[data-theme] { --soft: color-mix(in srgb, var(--fg) 78%, var(--bg)); --rule: color-mix(in srgb, var(--fg) 22%, transparent); }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; }
+html { overflow-x: clip; }
+.if-touch { display: none; }
+@media (hover: none) { .if-hover { display: none; } .if-touch { display: inline; } }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+
+body {
+  font: 400 1.0625rem/1.55 var(--font-text);
+  background: var(--bg); color: var(--ink);
+  transition: background-color .55s ease;
+  overflow-x: clip; -webkit-font-smoothing: antialiased;
+}
+main > section { scroll-margin-top: -5rem; position: relative; z-index: 4; overflow-x: clip; background: var(--bg); color: var(--fg); }
+/* Sections the cake travels through: it floats above them, and the page colour shows through. */
+main > [data-cake-scene], main > .contact { z-index: 2; }
+main > [data-bg], main > .layers { background: none; }
+
+img, video, svg { display: block; max-width: 100%; }
+h1, h2, h3, h4 { font-size: inherit; font-weight: inherit; text-wrap: balance; }
+p { text-wrap: pretty; }
+ul, ol { list-style: none; padding: 0; }
+a { color: inherit; text-decoration-thickness: .08em; text-underline-offset: .2em; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+::selection { background: var(--ink); color: var(--butter); }
+[data-theme='ink'] ::selection { background: var(--butter); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--fg); outline-offset: 4px; }
+[tabindex='-1']:focus { outline: none; }
+
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; z-index: 100; left: 1rem; top: -5rem; background: var(--ink); color: var(--white); padding: .8rem 1.2rem; }
+.skip:focus { top: 1rem; }
+.wrap { padding-inline: var(--gutter); max-width: 110rem; margin-inline: auto; }
+
+/* Type */
+.display {
+  font-family: var(--font-display); font-weight: 900; font-variation-settings: 'wdth' 100, 'wght' 900;
+  font-size: clamp(2.7rem, 8.2vw, 8.75rem); line-height: .92; letter-spacing: -.035em;
+}
+.display--xl { font-size: clamp(3rem, 10.4vw, 11.5rem); line-height: .88; }
+.statement { font-family: var(--font-display); font-weight: 900; font-variation-settings: 'wdth' 100, 'wght' 900; font-size: clamp(2rem, 5vw, 5.4rem); line-height: 1; letter-spacing: -.03em; }
+.lede { font-size: clamp(1.125rem, 1.5vw, 1.5rem); line-height: 1.42; max-width: 36ch; font-weight: 500; }
+/* Split words are masked; give descenders room so nothing is shaved off. */
+.word-mask { padding-bottom: .2em; margin-bottom: -.2em; padding-inline: .04em; margin-inline: -.04em; }
+.word, .char { will-change: transform; }
+
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 360ms ease both leave; }
+::view-transition-new(root) { animation: 620ms cubic-bezier(.7, 0, .2, 1) both slice-in; }
+@keyframes leave { to { opacity: .7; } }
+@keyframes slice-in { from { clip-path: polygon(0 125%, 100% 100%, 100% 100%, 0 100%); } to { clip-path: polygon(0 0, 100% -25%, 100% 100%, 0 100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

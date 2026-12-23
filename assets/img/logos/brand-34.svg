@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 130" width="300" height="130">
+  <g transform="translate(-14, -39) scale(1.6)">
+    <path d="M24,80 C34,80 34,50 44,50 C54,50 54,80 64,80" fill="none" stroke="#0096c7" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="92" y="72" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="40" font-weight="900" letter-spacing="-1" fill="#160e08">BrightPath</text>
+  <text x="94" y="99" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700" letter-spacing="3.2" fill="#0096c7">EDTECH</text>
+</svg>

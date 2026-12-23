@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 130" width="300" height="130">
+  <g transform="translate(-14, -39) scale(1.6)">
+    <rect x="28" y="52" width="28" height="26" rx="4" fill="#582f0e"/><path d="M56,57 H62 A6,6 0 0,1 62,69 H56" fill="none" stroke="#582f0e" stroke-width="4"/>
+  </g>
+  <text x="92" y="72" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="40" font-weight="900" letter-spacing="-1" fill="#160e08">TerraBrew</text>
+  <text x="94" y="99" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700" letter-spacing="3.2" fill="#582f0e">ROASTERS</text>
+</svg>

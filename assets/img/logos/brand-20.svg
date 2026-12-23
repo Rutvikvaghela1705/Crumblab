@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 130" width="300" height="130">
+  <g transform="translate(-14, -39) scale(1.6)">
+    <line x1="44" y1="86" x2="44" y2="58" stroke="#40916c" stroke-width="5" stroke-linecap="round"/><path d="M44,62 C44,48 58,44 62,48 C62,58 52,64 44,62 Z" fill="#40916c"/>
+  </g>
+  <text x="92" y="72" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="44" font-weight="900" letter-spacing="-1" fill="#160e08">Verdant</text>
+  <text x="94" y="99" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700" letter-spacing="3.2" fill="#40916c">ORGANICS</text>
+</svg>
